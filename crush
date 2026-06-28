@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just One Question ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffd3a5,#fd6585);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:90%;
+max-width:520px;
+padding:40px;
+text-align:center;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(12px);
+border-radius:25px;
+box-shadow:0 0 40px rgba(255,255,255,.3);
+animation:float 3s ease-in-out infinite;
+position:relative;
+z-index:10;
+}
+
+@keyframes float{
+50%{transform:translateY(-10px);}
+}
+
+h1{
+font-size:40px;
+color:white;
+margin-bottom:15px;
+text-shadow:2px 2px 8px #ff2e63;
+}
+
+#text{
+font-size:24px;
+color:white;
+min-height:70px;
+margin-bottom:35px;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+#yes{
+background:#00c853;
+color:white;
+box-shadow:0 0 20px #00c853;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#ff1744;
+color:white;
+position:absolute;
+}
+
+#message{
+margin-top:25px;
+font-size:28px;
+color:white;
+font-weight:bold;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:rise linear infinite;
+opacity:.8;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.confetti{
+position:absolute;
+font-size:25px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Replace music.mp3 with your own romantic song -->
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<h1>❤️ Hey Beautiful ❤️</h1>
+
+<div id="text"></div>
+
+<div style="position:relative;height:80px;">
+<button id="yes">Yes 💖</button>
+<button id="no">No 🙈</button>
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+const sentence="Will you make me the happiest person and go on a date with me? 🌹";
+let i=0;
+
+function type(){
+if(i<sentence.length){
+document.getElementById("text").innerHTML+=sentence.charAt(i);
+i++;
+setTimeout(type,55);
+}
+}
+type();
+
+const no=document.getElementById("no");
+no.style.left="250px";
+
+no.addEventListener("mouseover",move);
+
+function move(){
+const x=Math.random()*280;
+const y=Math.random()*60;
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+document.getElementById("yes").onclick=function(){
+
+document.querySelector("div[style]").style.display="none";
+
+document.getElementById("message").innerHTML=
+"💖 You just made my day! 💖<br><br>I can't wait for our date! 🌹🥰";
+
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML=["❤️","💖","💕","🌹","✨"][Math.floor(Math.random()*5)];
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+c.style.animationDuration=(2+Math.random()*2)+"s";
+document.body.appendChild(c);
+}
+}
+
+function hearts(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+h.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},10000);
+}
+
+setInterval(hearts,250);
+
+</script>
+
+</body>
+</html>
